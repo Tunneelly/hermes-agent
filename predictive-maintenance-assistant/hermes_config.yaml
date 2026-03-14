@@ -1,0 +1,27 @@
+# hermes_config.yaml
+model_provider: "nous-portal"
+model: "deepseek-v3.2"
+
+tools:
+  - "predictive-maintenance-tools"
+  - "data-analysis-tools"
+  - "notification-tools"
+
+skills:
+  - "predictive-maintenance"
+
+memory:
+  enabled: true
+  path: "./data/memory.db"
+
+gateway:
+  platforms: ["cli", "telegram"]
+  
+scheduled_tasks:
+  - name: "sensor_data_collection"
+    schedule: "*/5 * * * *"  # Every 5 minutes
+    task: "collect_sensor_data"
+    
+  - name: "health_check_analysis"
+    schedule: "0 */1 * * *"  # Every hour
+    task: "run_health_analysis"
